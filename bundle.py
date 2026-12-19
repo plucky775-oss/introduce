@@ -20,9 +20,10 @@ for name in ['island.webp','mobile.webp','cat.webp','kepco.svg','pretendard.woff
 
 scenes = [uri('scene'+str(i)+'.webp') for i in range(8)]
 html=html.replace('  <script src="icons.js"', '<script>const sceneData='+json.dumps(scenes)+'</script>\n  <script src="icons.js"')
-for file in ['icons.js','content.js','app.js']:
+for file in ['icons.js','content.js','app.js','guide-rules.js','guide.js']:
     js = (app / file).read_text()
     js = js.replace('assets/scene${i}.webp','${sceneData[i]}').replace('assets/scene7.webp','${sceneData[7]}')
+    js = js.replace('assets/scene${scene}.webp','${sceneData[scene]}').replace('assets/cat.webp',uri('cat.webp'))
     html = html.replace('<script src="'+file+'"></script>','<script>'+js+'</script>')
 for path in (app/'assets').glob('*LICENSE.txt'):
     html+='\n<!-- '+path.name+'\n'+path.read_text()+' -->'

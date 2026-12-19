@@ -22,7 +22,7 @@ const assert=require('node:assert/strict')
  await click('.site')
  assert.match(await one('#title').innerText(),/전기는/)
  await action('close')
- await action('start')
+ await action('record');await action('start')
  for(let i=0;i<7;i++){
   for(let j=0;j<4;j++){
    assert.equal(await one('.number').innerText(),(j+1)+' / 4')

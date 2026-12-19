@@ -48,15 +48,12 @@ zones.addEventListener('pointerout',()=>$('.highlight')?.classList.remove('highl
 const done=i=>prefs.stops.includes(i)
 function updateMap(){
   const n=prefs.stops.length
-  const nextIndex=places.findIndex((_,i)=>!done(i))
   $('#count').textContent=n
   $('.record').setAttribute('aria-label',`탐험 기록, 7곳 중 ${n}곳 완료`)
   $('#markers').innerHTML=places.map(({icon:id,name,color,pos:[x,y,mx,my]},i)=>
     `<button data-place="${i}" class="pin ${done(i)?'done':''}" style="--x:${x}%;--y:${y}%;--mx:${mx}%;--my:${my}%;--accent:${color}" aria-label="${name}${done(i)?' 탐험 완료':''}"><span><i>${icon(id)}</i>${name}</span></button>`).join('')
-  $('#greeting').innerHTML=n===0?'<strong>안녕! 나는 <b>파워캣</b>이야!</strong>궁금한 장소를 눌러 함께 탐험해 보자!':
-    n===7?'<strong>모든 장소를 <b>탐험했어!</b></strong>이제 에너지 퀴즈를 풀어 볼까?':
-    `<strong>벌써 <b>${n}곳</b>을 둘러봤어!</strong>다음은 ${places[nextIndex].name}${nextIndex!==6?'로':'으로'} 가 볼까?`
-  $('.speech').title=n===7?'퀴즈 풀기':'다음 장소 탐험하기'
+  $('#greeting').innerHTML='<strong><b>파워캣</b>의 전기 상담소</strong>계약종별 · 용량 계산 · 태양광(PV) 안내'
+  $('.speech').title='전기 고객 안내 열기' 
 }
 updateMap()
 
@@ -133,7 +130,7 @@ function visit(i,j=0){
     <article>
       <div class="row">${tag(p)}<span class="number">${j+1} / ${p.pages.length}</span></div>
       <div class="lesson">
-        <div class="eyebrow">${topic}</div>
+        ${i<6?button('guide',(i===4?'태양광 안내':i<2?'용량 계산':'계약 안내')+icon('right'),'lesson-guide','data-open="'+(i===4?'pv':i<2?'calc':'use')+'"'):''}<div class="eyebrow">${topic}</div>
         <h2 id="title">${title}</h2>
         <p>${copy}</p>
       </div>
@@ -244,12 +241,13 @@ function record(){
   show('box records',`${heading('trophy','탐험 기록')}
     <div class="summary"><span>탐험 완료 <b>${prefs.stops.length} / 7</b></span><span>퀴즈 최고 점수 <b>${prefs.best===null?'–':prefs.best} / 7</b></span></div>
     ${places.map((p,i)=>`<button class="entry" data-place="${i}">${tag(p)}${done(i)?'<b>'+icon('circlecheck')+' 완료</b>':icon('right')}</button>`).join('')}
+    <button class="primary resume" data-action="start">${prefs.stops.length===7?'에너지 퀴즈':prefs.stops.length?'이어서 탐험':'탐험 시작'}${icon('next')}</button>
     <small>탐험 기록은 이 브라우저에 저장돼.</small>`)
 }
 function help(){
   const links=[['transbus','송배전사업'],['salesbus','전력판매'],['newbus','에너지신사업'],['rndbus','연구개발'],['overseasbus','해외사업']]
   show('box info',`${heading('help','탐험 가이드')}
-    ${[['pointer','건물이나 장소 이름을 누르면 파워캣이 그곳을 소개해. 말풍선의 화살표를 누르면 첫 장소부터 출발해.'],
+    ${[['pointer','건물이나 장소 이름을 누르면 파워캣이 그곳을 소개해. 처음부터 차례로 탐험하려면 탐험 기록에서 탐험 시작을 눌러 줘. 말풍선을 누르면 전기 고객 안내가 열려.'],
        ['move','지도에서 + 버튼을 누르고 지도를 끌면 섬을 더 자세히 볼 수 있어. 조준점 버튼으로 원래 크기로 돌아와.'],
        ['trophy','각 장소의 마지막 장에서 ‘탐험 완료’를 누르면 기록이 남아. 도감과 퀴즈는 언제든 열 수 있어.']].map(([id,t])=>`<p class="row">${icon(id)}${t}</p>`).join('')}
     <h3>한전 공식 자료 더 보기</h3>
