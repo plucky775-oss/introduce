@@ -1,0 +1,72 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+ const errors=[]
+ for (const [width,height] of [[1366,768],[390,844],[320,568],[812,375]]){
+ const page=await browser.newPage({viewport:{width,height}})
+ page.setDefaultTimeout(2300)
+ page.on('pageerror',e=>errors.push(e.message))
+ if(process.argv[2]==='http://localhost/offline'){await page.route('**/*', route=>route.request().resourceType()==='document'?route.fulfill({path:'KEPCO-Energy-World.html',contentType:'text/html'}):route.abort())}
+ await page.goto(process.argv[2]||'http://localhost:3000/')
+ await page.evaluate(()=>document.fonts.ready)
+ const one=s=>page.locator(s)
+ const click=async s=>one(s).first().click()
+ const action=k=>click('[data-action="'+k+'"]')
+ const snap=k=>page.screenshot({path:'scratch/'+width+'-'+k+'.png'})
+ await action('sound')
+ await action('plus')
+ await page.mouse.move(width*.4,height*.5);await page.mouse.down();await page.mouse.move(width*.6,height*.6,{steps:6});await page.mouse.up()
+ assert.equal(await one('dialog').isVisible(),false)
+ await action('reset')
+ await click('.site')
+ assert.match(await one('#title').innerText(),/전기는/)
+ await action('close')
+ await action('start')
+ for(let i=0;i<7;i++){
+  for(let j=0;j<4;j++){
+   assert.equal(await one('.number').innerText(),(j+1)+' / 4')
+   await page.waitForFunction(()=>document.querySelector("figure img").naturalWidth>0)
+   const over=await page.evaluate(()=>dialog.scrollWidth>dialog.clientWidth||document.body.scrollWidth>innerWidth)
+   if(over)console.log('overflow',width,i,j)
+   if(i===0&&j===1)await one('#time').press('ArrowRight')
+   if(await one('.choices').count()){
+     await one('.choices button').last().click()
+     if(i===5)assert.match(await one('.output').textContent(),/75%/)
+     if(i===1)assert.match(await one('.output').textContent(),/6.25%/)
+     if(i===3||i===4)await snap('lesson'+i)
+   }
+   await action(j===3?'finish':'next')
+  }
+  assert.equal(await one('#count').innerText(),String(i+1))
+  if(i<6)await click('dialog [data-action="start"]')
+ }
+ await action('close')
+ await page.reload()
+ assert.equal(await one('.pin.done').count(),7)
+ await snap('done')
+ await action('record');await snap('record');await click('.entry');await action('leave');await action('close')
+ await action('help');await action('close')
+ await action('book')
+ assert.equal(await one('.entry').count(),28)
+ await one('.search input').fill('직류 배전')
+ await click('.entry')
+ assert.equal(await one('.eyebrow').innerText(),'직류 배전')
+ await action('close')
+ await action('quiz')
+ for(const k of [1,1,2,0,1,2,0]){
+  await one('.answers button').nth(k).click()
+  if(await one('.wrong').count())await snap('quiz')
+  await action('advance')
+ }
+ assert.match(await one('#title').innerText(),/6문제 정답/)
+ await action('retry')
+ await click('.answers button');await action('advance')
+ assert.match(await one('#title').innerText(),/1문제 정답/)
+ console.log('passed',width,height)
+ await page.close()
+ }
+ console.log(errors)
+ assert.equal(errors.length,0)
+ await browser.close()
+})().catch(e=>{console.error(e);process.exit(1)})
