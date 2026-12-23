@@ -480,3 +480,52 @@ input[type=range]{accent-color:var(--blue);cursor:pointer;width:100%}
   .guide-hint{margin-top:-7px}
 }
 @media (max-width:375px){.pv-shortcut{font-size:12px}}
+
+/* Anyang branch identity */
+.brand{gap:.55em;line-height:1.06}
+.brand .branch{display:block;margin-bottom:.18em;font-size:.58em;line-height:1.1;letter-spacing:-.035em;color:#125ec4;font-weight:800}
+.brand img{width:4.15em}
+.developer{position:absolute;z-index:1;bottom:calc(var(--foot) + (100% - var(--nav) - var(--foot)) * .05);right:calc(2.5% + 70px);padding:.54em 1em;border-radius:2em;background:white;color:#10325c;font-size:clamp(20px,1.83vw,34px);font-weight:780;letter-spacing:-.04em;line-height:1.25;white-space:nowrap;box-shadow:0 4px 16px #06426f35;pointer-events:none}
+.developer strong{font-size:1.15em;font-weight:900;color:#075edb}
+@media(max-width:890px),(max-aspect-ratio:9/10){
+  .developer{position:static;box-shadow:none;text-align:center;border-radius:0;background:#edf6ff;border-top:1px solid #d8e8fa;font-size:clamp(16px,4.6vw,22px);padding:.42em 0;flex:none}
+}
+@media(max-width:600px){
+  .brand{gap:.42em;font-size:clamp(16px,4.68vw,22px)}
+  .brand img{width:3.65em}
+  .brand .branch{font-size:.63em}
+  .guide-heading>div{padding-right:25px}
+}
+@media(max-width:360px){
+  .brand img{width:3.2em}
+  .brand{gap:.26em}
+  .tools{gap:3px}
+  .record{padding:0 6px}
+}
+@media(max-height:600px) and (orientation:landscape){
+  .brand{font-size:clamp(14px,2.1vw,20px)}
+  .brand .branch{font-size:clamp(10px,1.3vw,12px)}
+  .developer{position:absolute;right:calc(3% + 50px);bottom:3%;font-size:clamp(13px,2.05vw,20px);padding:.42em .8em;border-radius:2em;background:white;border:0;box-shadow:0 3px 12px #06426f35}
+}
+@media(max-height:600px) and (max-width:690px) and (orientation:landscape){
+  .brand img{display:none}
+  .welcome{width:auto}
+  aside{top:auto;bottom:4%;flex-direction:column}
+  aside div{display:block}
+  aside div button:first-child:after{top:35px;left:20%;height:1px;width:60%}
+}
+@media(max-height:600px) and (max-width:560px) and (orientation:landscape){
+  .developer{position:static;border-radius:0;text-align:center}
+  header{padding-inline:6px}
+  .tools{gap:2px}
+  .record{padding:0 5px}
+  .tools button{font-size:11px}
+  .tools .circle{width:25px}
+  nav{gap:5px}
+  nav button{font-size:11px}
+}
+
+@media(max-width:600px) and (max-height:665px) and (max-aspect-ratio:9/10){
+  aside{top:1%}
+  .pin[data-place="0"],.pin[data-place="1"]{top:23%}
+}

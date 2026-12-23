@@ -21,7 +21,7 @@
   }
   let tab,formData,backTo
   const cmd=(id,text,cls='',attrs='')=>`<button type="button" data-cmd="${id}" class="${cls}" ${attrs}>${text}</button>`
-  const titleBar=()=>`<div class="guide-heading"><img src="assets/cat.webp" alt=""><div><small>KEPCO 에너지월드</small><h2 id="title">파워캣의 전기 상담소</h2></div></div>
+  const titleBar=()=>`<div class="guide-heading"><img src="assets/cat.webp" alt=""><div><small>${document.title}</small><h2 id="title">파워캣의 전기 상담소</h2></div></div>
     <div class="guide-tabs">${Object.entries(tabs).map(([id,[key,label]])=>cmd(id,icon(key)+label,'',`aria-pressed="${id===tab}"`)).join('')}</div>`
   function radio(name,items,value,kind='segments'){
     return `<div class="${kind}">${Object.entries(items).map(([key,item])=>{

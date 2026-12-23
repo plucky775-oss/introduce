@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>KEPCO 에너지월드 | 파워캣과 떠나는 전기 여행</title>
+  <title>안양지사와 함께하는 에너지월드</title>
   <link rel="icon" href="assets/cat.webp">
   <link rel="preload" href="assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <button class="brand" data-action="home"><img src="assets/kepco.svg" alt="KEPCO">에너지월드</button>
+    <button class="brand" data-action="home"><img src="assets/kepco.svg" alt="KEPCO"><span><span class="branch">안양지사와 함께하는</span> 에너지월드</span></button>
     <nav aria-label="메인 메뉴">
       <button data-action="map" aria-current="page"><i data-icon="map"></i>월드맵</button>
       <button data-action="guide"><i data-icon="file"></i>고객 안내</button>
@@ -26,7 +26,8 @@
       <button data-action="help" class="circle" aria-label="도움말"><i data-icon="help"></i></button>
     </div>
   </header>
-  <main id="map" aria-label="에너지월드 지도">
+  <div class="developer"><span>개발자 : 안양지사 요금관리부 <strong>이현미</strong></span></div>
+  <main id="map" aria-label="안양지사와 함께하는 에너지월드 지도">
     <div id="field">
       <picture><source media="(max-aspect-ratio: 9/10)" srcset="assets/mobile.webp"><img alt="발전소와 송전탑, 마을, 재생에너지 단지, 연구소와 항구가 있는 에너지 섬" src="assets/island.webp" draggable="false"></picture>
       <div id="markers"></div>

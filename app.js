@@ -151,7 +151,7 @@ function finish(){
   const next=places.findIndex((_,k)=>!done(k))
   show('box complete',`<img src="assets/scene7.webp" alt="트로피를 든 파워캣">
     <div class="eyebrow">탐험 기록 &nbsp; ${n} / 7</div>
-    <h2 id="title">${n===7?'에너지월드 탐험 성공!':places[stopIndex].name+' 탐험 완료!'}</h2>
+    <h2 id="title">${n===7?document.title+' 탐험 성공!':places[stopIndex].name+' 탐험 완료!'}</h2>
     <p>${n===7?'일곱 곳을 모두 둘러봤어. 퀴즈도 풀어 볼까?':'다음 장소는 '+places[next].name+'! 함께 가 볼까?'}</p>
     <div class="actions">${button('leave',origin==='book'?'도감으로':origin==='record'?'기록으로':'지도로','secondary')}${button(n===7?'quiz':'start',(n===7?'퀴즈 풀기':'다음 장소')+icon('next'),'primary')}</div>`)
 }
